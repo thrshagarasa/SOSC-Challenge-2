@@ -1,0 +1,10 @@
+{
+  "name": "clearfix",
+  "version": "0.2.0",
+  "private": true,
+  "description": "ClearFix explains common Python and JavaScript errors in plain language, with causes, fixes, and corrected code examples.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,259 @@
+/* ==========================================================================
+   layout.css — Full-width app shell, compact header/hero, two-column workspace
+
+   Mobile and tablet flow naturally down the page. From 60rem up, the app
+   locks to the viewport height: header, hero, and footer stay in place while
+   the two workspace panels share the remaining space. Long explanations or
+   forms scroll inside their own panel rather than scrolling the page.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Full-width container and page shell
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: var(--page-gutter);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  flex: none;
+  background-color: var(--color-header-bg);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  backdrop-filter: saturate(140%) blur(14px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+}
+
+.site-main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-bottom: 1.15rem;
+}
+
+/* --------------------------------------------------------------------------
+   Hero — one compact editorial band above the workspace
+   -------------------------------------------------------------------------- */
+.hero {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 0.55rem;
+  padding-block: 0.95rem 0.85rem;
+}
+
+.hero-lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.hero-title {
+  max-width: 34ch;
+  font-size: clamp(1.45rem, 5.4vw, 1.8rem);
+  font-weight: 650;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+}
+
+.hero-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.hero-description {
+  max-width: 42rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+.hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  color: var(--color-text-subtle);
+}
+
+.hero-points li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.hero-points li + li::before {
+  content: "";
+  flex: none;
+  width: 3px;
+  height: 3px;
+  margin-inline: 0.65rem;
+  border-radius: 50%;
+  background-color: var(--color-border-hover);
+}
+
+/* --------------------------------------------------------------------------
+   Workspace and form rhythm
+   -------------------------------------------------------------------------- */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  min-width: 0;
+}
+
+.form-grid {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Keep the result card clear of the sticky header when scrolled into view. */
+#result {
+  scroll-margin-top: 4.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   Footer — a slim utility bar on desktop
+   -------------------------------------------------------------------------- */
+.site-footer {
+  flex: none;
+  border-top: 1px solid var(--color-border);
+  padding-block: 0.65rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 1.5rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--color-text-subtle);
+}
+
+/* --------------------------------------------------------------------------
+   Desktop: lock the app to the viewport and split the workspace in two
+   -------------------------------------------------------------------------- */
+@media (min-width: 60rem) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  body {
+    height: 100dvh;
+    min-height: 100dvh;
+  }
+
+  .site-main {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding-bottom: 0.65rem;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 0.5rem clamp(1.25rem, 3vw, 3rem);
+    padding-block: 0.68rem 0.78rem;
+  }
+
+  .hero-title {
+    max-width: none;
+    font-size: clamp(1.4rem, 1.05rem + 1.05vw, 1.75rem);
+  }
+
+  .hero-aside {
+    padding-left: clamp(1rem, 2vw, 1.75rem);
+    border-left: 1px solid var(--color-border);
+  }
+
+  .workspace {
+    flex: 1 1 0;
+    min-height: 0;
+    grid-template-columns: minmax(21rem, 0.92fr) minmax(0, 1.48fr);
+    gap: clamp(0.85rem, 1.4vw, 1.2rem);
+    align-items: stretch;
+  }
+
+  .site-footer {
+    padding-block: 0.38rem;
+  }
+
+  .footer-inner {
+    font-size: 0.6875rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Small screens
+   -------------------------------------------------------------------------- */
+@media (max-width: 40rem) {
+  .site-main {
+    padding-bottom: 0.85rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+  }
+
+  /* The note is only a flexible row item; stacked, it should hug its text. */
+  .form-actions .form-privacy {
+    flex: none;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 30rem) {
+  .hero-points {
+    gap: 0.25rem 0;
+  }
+
+  .hero-points li + li::before {
+    margin-inline: 0.5rem;
+  }
+}
