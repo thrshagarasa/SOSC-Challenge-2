@@ -359,6 +359,73 @@ export function showExplanation(result) {
   });
 }
 
+/**
+ * Render the structured Ask AI response using text nodes only.
+ *
+ * @param {{ title: string, explanation: string, likely_cause: string, steps: string[], corrected_code: string, sufficient_information: boolean, missing_information: string }} result
+ */
+export function showAIExplanation(result) {
+  const root = el('article', 'explanation');
+  root.setAttribute('aria-labelledby', 'explanation-title');
+  root.append(createHeader([
+    { text: 'Ask AI', modifier: 'meta-badge--language' },
+    { text: result.sufficient_information ? 'AI-generated' : 'More detail needed', modifier: 'meta-badge--muted' },
+  ], result.title || 'Error explanation'));
+  root.append(createSection('What this means', el('p', 'explain-text', result.explanation)));
+
+  if (result.sufficient_information) {
+    if (result.likely_cause) {
+      root.append(createSection('Likely cause', el('p', 'explain-text', result.likely_cause)));
+    }
+    if (Array.isArray(result.steps) && result.steps.length) {
+      root.append(createSection('How to fix it', createList(result.steps, { ordered: true })));
+    }
+    if (result.corrected_code) {
+      const grid = el('div', 'code-grid');
+      grid.append(createCodeCard({
+        variant: 'correct',
+        label: 'Suggested correction',
+        code: result.corrected_code,
+        copyable: true,
+      }));
+      root.append(createSection('Corrected code', grid));
+    }
+  } else {
+    const notice = el('div', 'notice fallback-notice');
+    const iconWrap = el('span', 'notice-icon');
+    iconWrap.setAttribute('aria-hidden', 'true');
+    iconWrap.append(createIcon('info'));
+    const noticeBody = el('div', 'notice-content');
+    noticeBody.append(
+      el('p', 'notice-title', 'A reliable fix needs more context'),
+      el('p', 'notice-text', result.missing_information || 'Add the full traceback and nearby code, then ask again.')
+    );
+    notice.append(iconWrap, noticeBody);
+    root.append(notice);
+  }
+
+  renderResult(root, {
+    statusText: 'Ask AI · Explanation ready',
+    statusModifier: 'status-pill--success',
+  });
+}
+
+/** Show a safe, user-facing Ask AI failure message. */
+export function showAIError(message) {
+  const root = el('article', 'explanation explanation--fallback');
+  root.setAttribute('aria-labelledby', 'explanation-title');
+  root.append(createHeader([{ text: 'Ask AI unavailable', modifier: 'meta-badge--muted' }], 'Could not get an AI explanation'));
+  const notice = el('div', 'notice fallback-notice');
+  const iconWrap = el('span', 'notice-icon');
+  iconWrap.setAttribute('aria-hidden', 'true');
+  iconWrap.append(createIcon('info'));
+  const noticeBody = el('div', 'notice-content');
+  noticeBody.append(el('p', 'notice-title', 'Try again'), el('p', 'notice-text', message));
+  notice.append(iconWrap, noticeBody);
+  root.append(notice);
+  renderResult(root, { statusText: 'Ask AI unavailable', statusModifier: 'status-pill--notice' });
+}
+
 const GENERIC_TIPS = [
   'Paste the whole error message, including the last line that names the error and any traceback or stack lines.',
   'If the message is short, add the code around the line mentioned in the error to the Code snippet box.',

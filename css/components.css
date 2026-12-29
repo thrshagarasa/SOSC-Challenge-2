@@ -275,6 +275,61 @@
   color: var(--color-text);
 }
 
+.mode-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.mode-picker legend {
+  margin-bottom: 0.4rem;
+}
+
+.mode-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  flex: 1 1 10rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.mode-option:has(input:checked) {
+  border-color: var(--color-accent-border);
+  background: var(--color-accent-soft);
+}
+
+.mode-option input {
+  margin-top: 0.18rem;
+  accent-color: var(--color-accent);
+}
+
+.mode-option span {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.mode-option strong {
+  font-size: 0.8rem;
+}
+
+.mode-option small {
+  color: var(--color-text-muted);
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+
+.form-grid.is-loading .btn {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
 .field-tag {
   padding: 0.06rem 0.36rem;
   border: 1px solid transparent;
@@ -679,7 +734,7 @@
     align-content: stretch;
     gap: 0.8rem;
     padding: 0.85rem var(--card-pad) 1.05rem;
-    grid-template-rows: minmax(10rem, 1.2fr) auto minmax(7rem, 0.8fr) auto;
+    grid-template-rows: auto minmax(8rem, 1.2fr) auto minmax(5rem, 0.8fr) auto;
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: var(--color-border-strong) transparent;

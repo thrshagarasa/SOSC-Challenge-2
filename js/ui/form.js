@@ -61,6 +61,7 @@ export function initForm({ formId = 'explain-form', onSubmit } = {}) {
       errorMessage,
       language: languageSelect.value,
       codeSnippet: codeInput.value.trim(),
+      mode: form.querySelector('input[name="mode"]:checked')?.value || 'quick',
     });
   });
 }

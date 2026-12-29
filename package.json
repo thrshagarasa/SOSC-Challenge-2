@@ -5,6 +5,10 @@
   "description": "ClearFix explains common Python and JavaScript errors in plain language, with causes, fixes, and corrected code examples.",
   "type": "module",
   "scripts": {
+    "start": "node server.js",
     "test": "node --test"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0"
   }
 }
